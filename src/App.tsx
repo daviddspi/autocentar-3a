@@ -905,45 +905,79 @@ const Gallery = () => {
 
 const Testimonials = () => {
   const reviews = BUSINESS_CONFIG.reviews;
-  // Starting at the middle set for seamless infinite scrolling
-  const [index, setIndex] = useState(reviews.length * 2);
-  const [dimensions, setDimensions] = useState({
-    cardWidth: typeof window !== 'undefined' && window.innerWidth < 768 ? 320 : 450,
-    gap: typeof window !== 'undefined' && window.innerWidth < 768 ? 30 : 60,
-    isMobile: typeof window !== 'undefined' && window.innerWidth < 768
-  });
+  const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth < 768);
 
-  const step = dimensions.cardWidth + dimensions.gap;
+  // Desktop-only state
+  const [index, setIndex] = useState(reviews.length * 2);
+  const cardWidth = 450;
+  const gap = 60;
+  const step = cardWidth + gap;
   const extendedReviews = [...reviews, ...reviews, ...reviews, ...reviews, ...reviews];
 
   useEffect(() => {
-    const handleResize = () => {
-      const isMobile = window.innerWidth < 768;
-      setDimensions({
-        cardWidth: isMobile ? 320 : 450,
-        gap: isMobile ? 30 : 60,
-        isMobile
-      });
-    };
-
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  // Autoplay — only on desktop
   useEffect(() => {
+    if (isMobile) return;
     const timer = setInterval(() => {
       setIndex((prev) => prev + 1);
     }, 5000);
     return () => clearInterval(timer);
-  }, [reviews.length]);
+  }, [isMobile, reviews.length]);
 
+  // Infinite loop reset — desktop only
   useEffect(() => {
+    if (isMobile) return;
     if (index >= reviews.length * 4) {
       setIndex(reviews.length * 2);
     } else if (index < reviews.length) {
       setIndex(reviews.length * 3);
     }
-  }, [index, reviews.length]);
+  }, [index, reviews.length, isMobile]);
+
+  // Shared header
+  const header = (
+    <div className="text-center mb-4 md:mb-10">
+      <div className="flex items-center justify-center gap-2 mb-6">
+        <div className="h-1 w-12 bg-primary" />
+        <span className="text-primary font-black tracking-[0.3em] text-[11px] uppercase">Šta Kažu Klijenti</span>
+        <div className="h-1 w-12 bg-primary" />
+      </div>
+      <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase italic mb-6">
+        Recenzije
+      </h2>
+      <p className="text-white/50 text-[13px] md:text-[15px] max-w-2xl mx-auto leading-relaxed px-4">
+        Poverenje koje smo stekli kroz stotine radnih sati na najekskluzivnijim automobilima.
+      </p>
+    </div>
+  );
+
+  // Shared review card renderer
+  const renderCard = (review: any, idx: number, style?: string) => (
+    <div
+      key={idx}
+      className={`shrink-0 p-8 bg-surface/80 backdrop-blur-3xl border border-white/10 flex flex-col relative ${style || ''}`}
+    >
+      <div className="flex gap-1 mb-6">
+        {[...Array(review.rating)].map((_, i) => (
+          <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+        ))}
+      </div>
+      <p className="text-white text-sm italic mb-8 leading-relaxed flex-1">
+        "{review.text}"
+      </p>
+      <div className="border-t border-white/10 pt-6 mt-auto">
+        <p className="font-black uppercase italic tracking-tight text-white text-sm">{review.name}</p>
+        <p className="text-primary text-[9px] font-bold uppercase tracking-[0.3em] mt-1.5">
+          Verifikovan klijent
+        </p>
+      </div>
+    </div>
+  );
 
   return (
     <motion.section
@@ -955,114 +989,102 @@ const Testimonials = () => {
     >
       <div id="testimonials" className="scroll-mt-28"></div>
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-4 md:mb-10">
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <div className="h-1 w-12 bg-primary" />
-            <span className="text-primary font-black tracking-[0.3em] text-[11px] uppercase">Šta Kažu Klijenti</span>
-            <div className="h-1 w-12 bg-primary" />
-          </div>
-          <h2 className="text-4xl md:text-5xl font-black tracking-tighter uppercase italic mb-6">
-            Recenzije
-          </h2>
-          <p className="text-white/50 text-[13px] md:text-[15px] max-w-2xl mx-auto leading-relaxed px-4">
-            Poverenje koje smo stekli kroz stotine radnih sati na najekskluzivnijim automobilima.
-          </p>
-        </div>
+        {header}
 
-        {/* The Slider Container with Gradient Masks */}
-        <div className="relative w-full h-[480px] sm:h-[600px] flex items-center overflow-hidden">
-          {/* Shadow Overlays */}
-          <div className="absolute inset-y-0 left-0 w-24 sm:w-64 bg-gradient-to-r from-secondary via-secondary/80 to-transparent z-30 pointer-events-none hidden md:block" />
-          <div className="absolute inset-y-0 right-0 w-24 sm:w-64 bg-gradient-to-l from-secondary via-secondary/80 to-transparent z-30 pointer-events-none hidden md:block" />
-
-          <motion.div
-            drag={dimensions.isMobile ? "x" : false}
-            dragConstraints={{ left: 0, right: 0 }}
-            dragElastic={1}
-            onDragEnd={(_e, { offset, velocity }) => {
-              const swipeThreshold = 50;
-              const velocityThreshold = 500;
-              
-              if (offset.x > swipeThreshold || velocity.x > velocityThreshold) {
-                setIndex((prev) => prev - 1);
-              } else if (offset.x < -swipeThreshold || velocity.x < -velocityThreshold) {
-                setIndex((prev) => prev + 1);
-              }
-            }}
-            animate={{
-              x: -(index * step) - (dimensions.cardWidth / 2)
-            }}
-            transition={{
-              type: "spring",
-              stiffness: 150,
-              damping: 25,
-              mass: 1
-            }}
-            className="flex items-center absolute left-1/2 cursor-grab active:cursor-grabbing touch-pan-y"
-            style={{
-              gap: `${dimensions.gap}px`,
-              width: 'max-content'
-            }}
-          >
-            {extendedReviews.map((review, idx) => {
-              const isCenter = idx === index;
-
-              return (
+        {/* ===== MOBILE: Pure native horizontal scroll ===== */}
+        {isMobile && (
+          <div className="relative w-full mt-4">
+            <div
+              className="flex gap-4 overflow-x-auto pb-8 -mx-6 px-6"
+              style={{
+                scrollSnapType: 'x mandatory',
+                WebkitOverflowScrolling: 'touch',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none',
+              }}
+            >
+              {reviews.map((review, idx) => (
                 <div
                   key={idx}
-                  className={`
-                    shrink-0 p-8 md:p-12
-                    bg-surface/80 backdrop-blur-3xl border transition-all duration-1000
-                    ${isCenter
-                      ? 'border-primary/40 shadow-[0_0_80px_rgba(255, 107, 6,0.3)] opacity-100 scale-110 z-20'
-                      : 'border-white/5 md:opacity-30 opacity-80 scale-90 z-10'}
-                    rounded-none flex flex-col relative
-                  `}
-                  style={{ width: `${dimensions.cardWidth}px` }}
+                  className="shrink-0 snap-center"
+                  style={{ width: 'calc(100vw - 64px)', maxWidth: '340px' }}
                 >
-                  <div className="flex gap-1 mb-8">
-                    {[...Array(review.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-primary text-primary" />
-                    ))}
-                  </div>
-
-                  <p className="text-white text-sm sm:text-base md:text-lg italic mb-10 leading-relaxed flex-1 text-balance">
-                    "{review.text}"
-                  </p>
-
-                  <div className="border-t border-white/10 pt-8 mt-auto">
-                    <p className="font-black uppercase italic tracking-tight text-white text-base sm:text-lg">{review.name}</p>
-                    <p className="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mt-2">
-                      Verifikovan klijent
-                    </p>
-                  </div>
+                  {renderCard(review, idx)}
                 </div>
-              );
-            })}
-          </motion.div>
-        </div>
+              ))}
+            </div>
+          </div>
+        )}
 
-        {/* Premium Testimonial Pagination */}
-        <div className="mt-8 flex justify-center gap-10">
-          {reviews.map((_, idx) => {
-            const isActive = (index % reviews.length) === idx;
-            return (
-              <button
-                key={idx}
-                onClick={() => {
-                  const currentRel = index % reviews.length;
-                  setIndex(index + (idx - currentRel));
-                }}
-                className="group flex flex-col items-center gap-2 cursor-pointer"
+        {/* ===== DESKTOP: Animated motion slider ===== */}
+        {!isMobile && (
+          <>
+            <div className="relative w-full h-[600px] flex items-center overflow-hidden">
+              <div className="absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-secondary via-secondary/80 to-transparent z-30 pointer-events-none" />
+              <div className="absolute inset-y-0 right-0 w-64 bg-gradient-to-l from-secondary via-secondary/80 to-transparent z-30 pointer-events-none" />
+
+              <motion.div
+                animate={{ x: -(index * step) - (cardWidth / 2) }}
+                transition={{ type: "spring", stiffness: 150, damping: 25, mass: 1 }}
+                className="flex items-center absolute left-1/2"
+                style={{ gap: `${gap}px`, width: 'max-content' }}
               >
-                <span className={`text-[11px] font-black tracking-widest transition-all duration-300 ${isActive ? 'text-white' : 'text-white/20 group-hover:text-white/40'}`}>
-                  0{idx + 1}
-                </span>
-                <div className={`h-0.5 transition-all duration-500 ease-out ${isActive ? 'w-8 bg-primary' : 'w-0 bg-white/10 group-hover:w-4'}`} />
-              </button>
-            );
-          })}
-        </div>
+                {extendedReviews.map((review, idx) => {
+                  const isCenter = idx === index;
+                  return (
+                    <div
+                      key={idx}
+                      className={`
+                        shrink-0 p-12
+                        bg-surface/80 backdrop-blur-3xl border transition-all duration-1000
+                        ${isCenter
+                          ? 'border-primary/40 shadow-[0_0_80px_rgba(255,107,6,0.3)] opacity-100 scale-110 z-20'
+                          : 'border-white/5 opacity-30 scale-90 z-10'}
+                        rounded-none flex flex-col relative
+                      `}
+                      style={{ width: `${cardWidth}px` }}
+                    >
+                      <div className="flex gap-1 mb-8">
+                        {[...Array(review.rating)].map((_, i) => (
+                          <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                        ))}
+                      </div>
+                      <p className="text-white text-lg italic mb-10 leading-relaxed flex-1 text-balance">
+                        "{review.text}"
+                      </p>
+                      <div className="border-t border-white/10 pt-8 mt-auto">
+                        <p className="font-black uppercase italic tracking-tight text-white text-lg">{review.name}</p>
+                        <p className="text-primary text-[10px] font-bold uppercase tracking-[0.3em] mt-2">Verifikovan klijent</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </div>
+
+            {/* Desktop pagination */}
+            <div className="mt-8 flex justify-center gap-10">
+              {reviews.map((_, idx) => {
+                const isActive = (index % reviews.length) === idx;
+                return (
+                  <button
+                    key={idx}
+                    onClick={() => {
+                      const currentRel = index % reviews.length;
+                      setIndex(index + (idx - currentRel));
+                    }}
+                    className="group flex flex-col items-center gap-2 cursor-pointer"
+                  >
+                    <span className={`text-[11px] font-black tracking-widest transition-all duration-300 ${isActive ? 'text-white' : 'text-white/20 group-hover:text-white/40'}`}>
+                      0{idx + 1}
+                    </span>
+                    <div className={`h-0.5 transition-all duration-500 ease-out ${isActive ? 'w-8 bg-primary' : 'w-0 bg-white/10 group-hover:w-4'}`} />
+                  </button>
+                );
+              })}
+            </div>
+          </>
+        )}
       </div>
     </motion.section>
   );
