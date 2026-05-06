@@ -349,20 +349,20 @@ const Hero = () => {
       </div>
 
       {/* Hero copy */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full h-[85vh] md:h-auto flex flex-col pt-32 md:pt-40 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full h-[85vh] md:h-auto flex flex-col pt-44 md:pt-40 text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="max-w-6xl mx-auto text-center flex flex-col items-center h-full md:h-auto"
         >
-          <div className="flex items-center justify-center gap-4 mb-4">
+          <div className="flex items-center justify-center gap-4 mb-8 md:mb-4">
             <div className="flex items-center gap-1.5 px-4 py-1.5 bg-primary/20 backdrop-blur-md rounded-none border border-primary/20">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               <span className="text-xs font-bold text-primary">Premium Car Wash</span>
             </div>
           </div>
-          <h1 className="text-5xl md:text-[4.5rem] lg:text-[5rem] font-black leading-[1.1] md:leading-[1.1] mb-6 md:mb-8 tracking-tighter uppercase flex flex-col items-center">
+          <h1 className="text-5xl md:text-[4.5rem] lg:text-[5rem] font-black leading-[1.1] md:leading-[1.1] mb-10 md:mb-8 tracking-tighter uppercase flex flex-col items-center">
             <motion.span
               animate={{
                 color: highlight ? 'var(--color-primary)' : '#ffffff',
@@ -386,7 +386,7 @@ const Hero = () => {
               <span className="block">sjaj i miris</span>
             </motion.span>
           </h1>
-          <p className="text-white/50 text-[13px] md:text-[15px] mb-12 md:mb-16 max-w-2xl mx-auto leading-relaxed text-balance">
+          <p className="text-white/50 text-[13px] md:text-[15px] mb-16 md:mb-16 max-w-2xl mx-auto leading-relaxed text-balance">
             Vaš automobil zaslužuje tretman bez kompromisa.
             Ovde u našem studiju svakom detalju prilazim sa maksimalnom posvećenošću i ljubavlju prema svom poslu.
           </p>
@@ -396,7 +396,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex items-center gap-3 mb-10 bg-white/5 backdrop-blur-md border border-white/10 p-1.5 pl-3 pr-4 rounded-none w-fit mx-auto shadow-2xl"
+            className="flex items-center gap-3 mb-24 md:mb-10 bg-white/5 backdrop-blur-md border border-white/10 p-1.5 pl-3 pr-4 rounded-none w-fit mx-auto shadow-2xl"
           >
             <div className="w-8 h-8 rounded-none bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
               <Star className="w-4 h-4 fill-secondary text-secondary" />
