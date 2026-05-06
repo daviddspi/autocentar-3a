@@ -1,47 +1,21 @@
-# MVP Detail Lab - Premium Detailing Studio
+# Autocentar 3A - Premium Detailing & Car Wash
 
-![MVP Detail Lab Logo](/public/logo.png)
+Profesionalni studio za detailing i održavanje vozila u Beogradu.
 
-A high-end, modern web application for **MVP Detail Lab**, an exclusive auto-detailing studio located in Zemun, Belgrade. Built with a focus on sharp aesthetics, premium motion design, and seamless user experience.
-
-## ✨ Key Features
-- **High-Contrast Design**: Pure Black & White UI for a professional, architectural aesthetic.
-- **Premium Motion**: Staggered entrance animations using Framer Motion.
-- **Interactive Gallery**: Smart video playback and lightbox experience.
-- **Responsive Detailing**: Fully optimized for mobile, tablet, and desktop.
-- **Service Explorer**: Detailed breakdown of aesthetic and protective treatments.
-
-## 🛠️ Technology Stack
+## 🚀 Tehnologije
 - **Framework**: React 19 + Vite
 - **Styling**: Tailwind CSS 4
-- **Animations**: Framer Motion
+- **Animations**: Framer Motion / Motion
 - **Icons**: Lucide React
 - **Hosting**: Vercel
 
-## 🚀 Local Development
+## 🛠️ Lokalni Razvoj
+1. `npm install`
+2. `npm run dev`
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/daviddspi/mvp-detail-lab.git
-   ```
-
-2. **Install dependencies**:
-   ```bash
-   npm install
-   ```
-
-3. **Start the development server**:
-   ```bash
-   npm run dev
-   ```
-
-4. **Build for production**:
-   ```bash
-   npm run build
-   ```
-
-## 📍 Location
-**Banijska 68, Zemun, Belgrade**
+## 📍 Lokacija
+- **Zemun**: Banijska 68
+- **Voždovac**: Braće Jerković 201
 
 ---
-© 2026 MVP Detail Lab. All rights reserved.
+© 2026 Autocentar 3A. Sva prava zadržana.
