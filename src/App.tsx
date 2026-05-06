@@ -979,6 +979,31 @@ const Testimonials = () => {
     </div>
   );
 
+  // Mobile-only auto-scroll ref and effect
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!isMobile || !mobileScrollRef.current) return;
+    
+    const container = mobileScrollRef.current;
+    const timer = setInterval(() => {
+      if (!container) return;
+      
+      const maxScroll = container.scrollWidth - container.clientWidth;
+      const currentScroll = container.scrollLeft;
+      
+      // If we're at or very near the end, scroll back to start
+      if (currentScroll >= maxScroll - 20) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        // Scroll by one card width (approximate)
+        const cardWidth = container.querySelector('.snap-center')?.clientWidth || 300;
+        container.scrollBy({ left: cardWidth + 16, behavior: 'smooth' });
+      }
+    }, 5000);
+    
+    return () => clearInterval(timer);
+  }, [isMobile]);
+
   return (
     <motion.section
       initial={{ opacity: 0 }}
@@ -991,11 +1016,12 @@ const Testimonials = () => {
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {header}
 
-        {/* ===== MOBILE: Pure native horizontal scroll ===== */}
+        {/* ===== MOBILE: Pure native horizontal scroll with Auto-Play script ===== */}
         {isMobile && (
           <div className="relative w-full mt-4">
             <div
-              className="flex gap-4 overflow-x-auto pb-8 -mx-6 px-6"
+              ref={mobileScrollRef}
+              className="flex gap-4 overflow-x-auto pb-8 -mx-6 px-6 no-scrollbar"
               style={{
                 scrollSnapType: 'x mandatory',
                 WebkitOverflowScrolling: 'touch',
