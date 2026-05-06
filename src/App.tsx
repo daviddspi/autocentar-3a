@@ -349,27 +349,27 @@ const Hero = () => {
       </div>
 
       {/* Hero copy */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full h-[85vh] md:h-auto flex flex-col pt-36 md:pt-40 text-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full min-h-[100svh] flex flex-col justify-center items-center text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           className="max-w-6xl mx-auto text-center flex flex-col items-center h-full md:h-auto"
         >
-          <div className="flex items-center justify-center gap-4 mb-4 md:mb-4">
-            <div className="flex items-center gap-1.5 px-4 py-1.5 bg-primary/20 backdrop-blur-md rounded-none border border-primary/20">
+          <div className="flex items-center justify-center gap-4 mb-6 md:mb-4">
+            <div className="flex items-center gap-1.5 px-4 py-1.5 bg-primary/10 backdrop-blur-md rounded-none border border-primary/20">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
-              <span className="text-xs font-bold text-primary">Premium Car Wash</span>
+              <span className="text-[10px] font-black tracking-[0.2em] uppercase text-primary">Premium Car Wash</span>
             </div>
           </div>
-          <h1 className="text-4xl md:text-[4.5rem] lg:text-[5rem] font-black leading-[1.1] md:leading-[1.1] mb-6 md:mb-8 tracking-tighter uppercase flex flex-col items-center">
+          <h1 className="text-[2.65rem] md:text-[4.5rem] lg:text-[5rem] font-black leading-[1.05] md:leading-[1.1] mb-8 md:mb-8 tracking-tighter uppercase flex flex-col items-center">
             <motion.span
               animate={{
                 color: highlight ? 'var(--color-primary)' : '#ffffff',
                 textShadow: highlight ? '0 0 30px rgba(255, 107, 6, 0.5)' : '0 0 0px rgba(255,255,255,0)'
               }}
               transition={{ duration: 1.2 }}
-              className="flex flex-col md:flex-row items-center gap-x-4"
+              className="flex flex-col md:flex-row items-center md:gap-x-4"
             >
               <span className="block">Vratite svom</span>
               <span className="block">automobilu</span>
@@ -380,15 +380,14 @@ const Hero = () => {
                 textShadow: !highlight ? '0 0 30px rgba(255, 107, 6, 0.5)' : '0 0 0px rgba(255,255,255,0)'
               }}
               transition={{ duration: 1.2 }}
-              className="flex flex-col md:flex-row items-center gap-x-4"
+              className="flex flex-col md:flex-row items-center md:gap-x-4"
             >
-              <span className="block">fabrički</span>
               <span className="block">sjaj i miris</span>
             </motion.span>
           </h1>
-          <p className="text-white/50 text-[13px] md:text-[15px] mb-10 md:mb-16 max-w-2xl mx-auto leading-relaxed text-balance">
+          <p className="text-white/40 text-[13px] md:text-[15px] mb-10 md:mb-16 max-w-lg mx-auto leading-relaxed text-balance">
             Vaš automobil zaslužuje tretman bez kompromisa.
-            Ovde u našem studiju svakom detalju prilazim sa maksimalnom posvećenošću i ljubavlju prema svom poslu.
+            Maksimalna posvećenost svakom detalju.
           </p>
 
           {/* Premium Social Proof Badge */}
@@ -396,7 +395,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.8 }}
-            className="flex items-center gap-3 mb-12 md:mb-10 bg-white/5 backdrop-blur-md border border-white/10 p-1.5 pl-3 pr-4 rounded-none w-fit mx-auto shadow-2xl"
+            className="flex items-center gap-3 mb-10 md:mb-10 bg-white/[0.03] backdrop-blur-xl border border-white/10 p-1.5 pl-3 pr-4 rounded-none w-fit mx-auto shadow-2xl"
           >
             <div className="w-8 h-8 rounded-none bg-primary flex items-center justify-center shadow-lg shadow-primary/20">
               <Star className="w-4 h-4 fill-secondary text-secondary" />
