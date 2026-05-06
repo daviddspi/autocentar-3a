@@ -913,6 +913,7 @@ const Testimonials = () => {
   const gap = 60;
   const step = cardWidth + gap;
   const extendedReviews = [...reviews, ...reviews, ...reviews, ...reviews, ...reviews];
+  const [mobileActiveIndex, setMobileActiveIndex] = useState(0);
 
   useEffect(() => {
     const handleResize = () => setIsMobile(window.innerWidth < 768);
@@ -1001,8 +1002,19 @@ const Testimonials = () => {
       }
     }, 5000);
     
-    return () => clearInterval(timer);
-  }, [isMobile]);
+    const handleScroll = () => {
+      const scrollLeft = container.scrollLeft;
+      const cardWidth = container.querySelector('.snap-center')?.clientWidth || 300;
+      const newIndex = Math.round(scrollLeft / (cardWidth + 16));
+      setMobileActiveIndex(newIndex % reviews.length);
+    };
+
+    container.addEventListener('scroll', handleScroll);
+    return () => {
+      clearInterval(timer);
+      container.removeEventListener('scroll', handleScroll);
+    };
+  }, [isMobile, reviews.length]);
 
   return (
     <motion.section
@@ -1018,7 +1030,7 @@ const Testimonials = () => {
 
         {/* ===== MOBILE: Pure native horizontal scroll with Auto-Play script ===== */}
         {isMobile && (
-          <div className="relative w-full mt-4">
+          <div className="relative w-full mt-12">
             <div
               ref={mobileScrollRef}
               className="flex gap-4 overflow-x-auto pb-8 -mx-6 px-6 no-scrollbar"
@@ -1088,29 +1100,37 @@ const Testimonials = () => {
               </motion.div>
             </div>
 
-            {/* Desktop pagination */}
-            <div className="mt-8 flex justify-center gap-10">
-              {reviews.map((_, idx) => {
-                const isActive = (index % reviews.length) === idx;
-                return (
-                  <button
-                    key={idx}
-                    onClick={() => {
-                      const currentRel = index % reviews.length;
-                      setIndex(index + (idx - currentRel));
-                    }}
-                    className="group flex flex-col items-center gap-2 cursor-pointer"
-                  >
-                    <span className={`text-[11px] font-black tracking-widest transition-all duration-300 ${isActive ? 'text-white' : 'text-white/20 group-hover:text-white/40'}`}>
-                      0{idx + 1}
-                    </span>
-                    <div className={`h-0.5 transition-all duration-500 ease-out ${isActive ? 'w-8 bg-primary' : 'w-0 bg-white/10 group-hover:w-4'}`} />
-                  </button>
-                );
-              })}
-            </div>
           </>
         )}
+
+        {/* Shared pagination - now works for both mobile and desktop */}
+        <div className="mt-8 flex justify-center gap-10">
+          {reviews.map((_, idx) => {
+            const isActive = isMobile ? mobileActiveIndex === idx : (index % reviews.length) === idx;            
+            return (
+              <button
+                key={idx}
+                onClick={() => {
+                  if (isMobile) {
+                    if (mobileScrollRef.current) {
+                      const cardWidth = mobileScrollRef.current.querySelector('.snap-center')?.clientWidth || 300;
+                      mobileScrollRef.current.scrollTo({ left: idx * (cardWidth + 16), behavior: 'smooth' });
+                    }
+                  } else {
+                    const currentRel = index % reviews.length;
+                    setIndex(index + (idx - currentRel));
+                  }
+                }}
+                className="group flex flex-col items-center gap-2 cursor-pointer"
+              >
+                <span className={`text-[11px] font-black tracking-widest transition-all duration-300 ${isActive ? 'text-white' : 'text-white/20 group-hover:text-white/40'}`}>
+                  0{idx + 1}
+                </span>
+                <div className={`h-0.5 transition-all duration-500 ease-out ${isActive ? 'w-8 bg-primary' : 'w-0 bg-white/10 group-hover:w-4'}`} />
+              </button>
+            );
+          })}
+        </div>
       </div>
     </motion.section>
   );
