@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="sr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autocentar 3A - Vrhunska nega i pranje vozila na Novom Beogradu</title>
+  <meta name="description"
+    content="Autocentar 3A nudi kompletne usluge pranja, dubinskog čišćenja i održavanja vozila na Novom Beogradu. Posvećeni svakom detalju za vaš automobil." />
+  <meta name="keywords"
+    content="autocentar 3a, pranje automobila novi beograd, dubinsko pranje beograd, poliranje farova, auto perionica novi beograd, nega vozila" />
+  <meta name="author" content="Autocentar 3A" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.autocentar3a.rs/" />
+  <meta property="og:title" content="Autocentar 3A - Vrhunska nega i pranje vozila" />
+  <meta property="og:description"
+    content="Kompletne usluge pranja i održavanja vozila na Novom Beogradu. Vaš automobil zaslužuje najbolje." />
+  <meta property="og:image" content="/logo.jpg" />
+
+  <!-- Twitter -->
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://www.autocentar3a.rs/" />
+  <meta property="twitter:title" content="Autocentar 3A - Vrhunska nega i pranje vozila" />
+  <meta property="twitter:description"
+    content="Kompletne usluge pranja i održavanja vozila na Novom Beogradu. Vaš automobil zaslužuje najbolje." />
+  <meta property="twitter:image" content="/logo.jpg" />
+
+  <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+
+  <!-- Local Business Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "Autocentar 3A",
+      "image": "https://www.autocentar3a.rs/logo.jpg",
+      "description": "Vrhunska nega i pranje automobila na Novom Beogradu. Pranje, dubinsko čišćenje, poliranje farova.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Savski nasip 9a",
+        "addressLocality": "Novi Beograd",
+        "addressCountry": "RS"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 44.8032547,
+        "longitude": 20.4170089
+      },
+      "url": "https://autocentar-3a.vercel.app",
+      "telephone": "+381640088588",
+      "openingHours": "Mo-Fr 08:00-18:00, Sa 08:00-14:00"
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* Prevent FOUC and set base styles */
+    body {
+      background-color: #050505;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 0;
+      background: #ff6b06;
+      color: white;
+      padding: 8px;
+      z-index: 100;
+      transition: top 0.3s;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
+</html>
