@@ -942,7 +942,7 @@ const Testimonials = () => {
 
   // Shared header
   const header = (
-    <div className="text-center mb-4 md:mb-10">
+    <div className="text-center mb-4 md:mb-4">
       <div className="flex items-center justify-center gap-2 mb-6">
         <div className="h-1 w-12 bg-primary" />
         <span className="text-primary font-black tracking-[0.3em] text-[11px] uppercase">Šta Kažu Klijenti</span>
@@ -1057,7 +1057,7 @@ const Testimonials = () => {
         {/* ===== DESKTOP: Animated motion slider ===== */}
         {!isMobile && (
           <>
-            <div className="relative w-full h-[600px] flex items-center overflow-hidden">
+            <div className="relative w-full h-[500px] flex items-center overflow-hidden">
               <div className="absolute inset-y-0 left-0 w-64 bg-gradient-to-r from-secondary via-secondary/80 to-transparent z-30 pointer-events-none" />
               <div className="absolute inset-y-0 right-0 w-64 bg-gradient-to-l from-secondary via-secondary/80 to-transparent z-30 pointer-events-none" />
 
